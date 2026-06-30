@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Mentor AI - Adaptive Learning & Code Diagnostic Platform</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <i class="fa-solid fa-brain-circuit text-accent"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-top">Code Mentor</span>
+                    <span class="brand-bottom">AI Platform</span>
+                </div>
+            </div>
+            
+            <nav class="sidebar-menu">
+                <button class="nav-item active" id="btn-nav-dashboard" onclick="switchView('dashboard')">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Dashboard</span>
+                </button>
+                <button class="nav-item" id="btn-nav-test" onclick="switchView('test')">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span>Adaptive Test</span>
+                </button>
+                <button class="nav-item" id="btn-nav-analyzer" onclick="switchView('analyzer')">
+                    <i class="fa-solid fa-code-compare"></i>
+                    <span>AI Code Analyzer</span>
+                </button>
+                <button class="nav-item" id="btn-nav-simulator" onclick="switchView('simulator')">
+                    <i class="fa-solid fa-flask-vial"></i>
+                    <span>Simulation Lab</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <span class="status-indicator online"></span>
+                    <span>IRT Engine Active</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            <!-- Top bar -->
+            <header class="top-bar">
+                <div class="view-title-area">
+                    <h1 id="page-title">Dashboard Overview</h1>
+                    <p id="page-subtitle">Real-time psychometrics and code quality metrics.</p>
+                </div>
+                <div class="user-profile">
+                    <span class="role-badge">Admin Sandbox</span>
+                    <div class="avatar"><i class="fa-solid fa-user-gear"></i></div>
+                </div>
+            </header>
+
+            <!-- Scrollable Content Area -->
+            <div class="content-body">
+                
+                <!-- ================= DASHBOARD VIEW ================= -->
+                <section id="dashboard-view" class="view-section active">
+                    <div class="grid-layout cols-4">
+                        <div class="metric-card glass">
+                            <div class="card-icon cyan"><i class="fa-solid fa-users"></i></div>
+                            <div class="card-data">
+                                <h3>Simulated Profiles</h3>
+                                <span class="metric-val">100+ Profiles</span>
+                                <span class="metric-desc">Validated on IRT 3PL</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass">
+                            <div class="card-icon violet"><i class="fa-solid fa-book-open"></i></div>
+                            <div class="card-data">
+                                <h3>Calibration Items</h3>
+                                <span class="metric-val">20 Coding Qs</span>
+                                <span class="metric-desc">Standardized difficulties</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass">
+                            <div class="card-icon pink"><i class="fa-solid fa-chart-line"></i></div>
+                            <div class="card-data">
+                                <h3>Calibration RMSE</h3>
+                                <span class="metric-val">0.18</span>
+                                <span class="metric-desc">Theta convergence target</span>
+                            </div>
+                        </div>
+                        <div class="metric-card glass">
+                            <div class="card-icon amber"><i class="fa-solid fa-bolt"></i></div>
+                            <div class="card-data">
+                                <h3>Adaptive Precision</h3>
+                                <span class="metric-val">94.8%</span>
+                                <span class="metric-desc">Average theta correlation</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-layout cols-2 mt-20">
+                        <div class="glass-card glass card-large">
+                            <div class="card-header">
+                                <h2>How Code Mentor AI Works</h2>
+                            </div>
+                            <div class="card-body explanatory-text">
+                                <p><strong>Code Mentor AI</strong> is an advanced system designed to pinpoint programming weaknesses and adaptively evaluate developer ability. It combines two core engines:</p>
+                                
+                                <div class="flow-step">
+                                    <div class="step-num">1</div>
+                                    <div class="step-content">
+                                        <h4>Item Response Theory (IRT) Adaptive Test</h4>
+                                        <p>Traditional tests assign a flat score. Our system models questions with three parameters (Difficulty, Discrimination, Guessing) and dynamically updates the candidate's ability (&theta;) estimation using Bayesian Expected A Posteriori (EAP) calculations after every single answer, serving easier/harder questions to match user ability.</p>
+                                    </div>
+                                </div>
+
+                                <div class="flow-step">
+                                    <div class="step-num">2</div>
+                                    <div class="step-content">
+                                        <h4>Static AST & AI Code Diagnostic Engine</h4>
+                                        <p>Beyond conceptual multiple choice, the AI Analyzer allows candidates to write or paste code. It evaluates the code for logical mistakes, concurrency race conditions, memory leaks, and complexity issues. It maps these diagnostic results directly to the user's weakness profile.</p>
+                                    </div>
+                                </div>
+
+                                <div class="card-actions mt-20">
+                                    <button class="btn btn-primary" id="btn-start-adaptive" onclick="switchView('test')">Start Adaptive Test</button>
+                                    <button class="btn btn-secondary" id="btn-open-sim" onclick="switchView('simulator')">Open Simulation Lab</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="glass-card glass card-large">
+                            <div class="card-header flex-between">
+                                <h2 id="dashboard-tab-title">Interactive Skill Map</h2>
+                                <div class="tab-selectors">
+                                    <button class="small-tab active" id="btn-dash-skill" onclick="switchDashboardTab('skill')">Skill Tree</button>
+                                    <button class="small-tab" id="btn-dash-arch" onclick="switchDashboardTab('arch')">Architecture</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <!-- Interactive SVG Skill Tree Tab -->
+                                <div id="dash-tab-skill" class="dash-tab-view flex-column flex-center">
+                                    <div class="skill-tree-svg-container" style="position: relative; width: 100%;">
+                                        <svg width="100%" height="220" viewBox="0 0 400 220" id="skill-tree-svg">
+                                            <!-- Connection lines -->
+                                            <line x1="200" y1="30" x2="100" y2="100" stroke="rgba(255,255,255,0.15)" stroke-width="2" id="line-ds"></line>
+                                            <line x1="200" y1="30" x2="300" y2="100" stroke="rgba(255,255,255,0.15)" stroke-width="2" id="line-algo"></line>
+                                            <line x1="100" y1="100" x2="100" y2="190" stroke="rgba(255,255,255,0.15)" stroke-width="2" id="line-mem"></line>
+                                            <line x1="300" y1="100" x2="300" y2="190" stroke="rgba(255,255,255,0.15)" stroke-width="2" id="line-conc"></line>
+                                            <line x1="100" y1="190" x2="200" y2="190" stroke="rgba(255,255,255,0.15)" stroke-width="2" id="line-db1"></line>
+                                            <line x1="300" y1="190" x2="200" y2="190" stroke="rgba(255,255,255,0.15)" stroke-width="2" id="line-db2"></line>
+                                            
+                                            <!-- Nodes -->
+                                            <!-- Root: Core Coding (Level) -->
+                                            <circle cx="200" cy="30" r="18" class="skill-node root" id="node-root" data-domain="Core Ability"></circle>
+                                            <text x="200" y="34" class="skill-node-text font-bold" text-anchor="middle">θ</text>
+                                            
+                                            <!-- Level 1: Data Structures -->
+                                            <circle cx="100" cy="100" r="16" class="skill-node active" id="node-ds" data-domain="Data Structures"></circle>
+                                            <text x="100" y="104" class="skill-node-text" text-anchor="middle">DS</text>
+                                            
+                                            <!-- Level 1: Algorithms -->
+                                            <circle cx="300" cy="100" r="16" class="skill-node active" id="node-algo" data-domain="Algorithms"></circle>
+                                            <text x="300" y="104" class="skill-node-text" text-anchor="middle">ALG</text>
+                                            
+                                            <!-- Level 2: Memory Safety -->
+                                            <circle cx="100" cy="190" r="16" class="skill-node active" id="node-mem" data-domain="Memory Safety"></circle>
+                                            <text x="100" y="194" class="skill-node-text" text-anchor="middle">MEM</text>
+                                            
+                                            <!-- Level 2: Concurrency -->
+                                            <circle cx="300" cy="190" r="16" class="skill-node active" id="node-conc" data-domain="Concurrency"></circle>
+                                            <text x="300" y="194" class="skill-node-text" text-anchor="middle">CON</text>
+                                            
+                                            <!-- Level 2: Databases -->
+                                            <circle cx="200" cy="190" r="16" class="skill-node active" id="node-db" data-domain="Databases"></circle>
+                                            <text x="200" y="194" class="skill-node-text" text-anchor="middle">DB</text>
+                                        </svg>
+                                        <!-- Tooltip -->
+                                        <div class="skill-tooltip" id="skill-node-tooltip">Hover over a node to read profile analytics.</div>
+                                    </div>
+                                    <div class="chart-caption mt-10 text-center">
+                                        <p><i class="fa-solid fa-circle-nodes text-cyan"></i> Nodes update color dynamically based on test calibration (Emerald = Proficient, Amber = Warning, Red = Gap).</p>
+                                    </div>
+                                </div>
+
+                                <!-- System Architecture Tab -->
+                                <div id="dash-tab-arch" class="dash-tab-view flex-center" style="display: none;">
+                                    <div class="architecture-diagram" style="width: 100%;">
+                                        <div class="diagram-node node-user">
+                                            <i class="fa-solid fa-user-astronaut"></i>
+                                            <span>Candidate</span>
+                                        </div>
+                                        <div class="diagram-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                                        <div class="diagram-group">
+                                            <div class="diagram-node node-core">
+                                                <i class="fa-solid fa-gears"></i>
+                                                <span>Adaptive IRT Core</span>
+                                            </div>
+                                            <div class="diagram-node node-core mt-10">
+                                                <i class="fa-solid fa-robot"></i>
+                                                <span>AI Analyzer</span>
+                                            </div>
+                                        </div>
+                                        <div class="diagram-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+                                        <div class="diagram-node node-out">
+                                            <i class="fa-solid fa-ranking-star"></i>
+                                            <span>Weakness Matrix</span>
+                                        </div>
+                                    </div>
+                                    <div class="quick-stats-list mt-20 width-100">
+                                        <div class="quick-stat-item">
+                                            <span class="label">IRT Model Specification</span>
+                                            <span class="value">3-Parameter Logistic (3PL)</span>
+                                        </div>
+                                        <div class="quick-stat-item">
+                                            <span class="label">Prior Distribution</span>
+                                            <span class="value">Standard Normal: &theta; ~ N(0, 1)</span>
+                                        </div>
+                                        <div class="quick-stat-item">
+                                            <span class="label">Code Analysis Domains</span>
+                                            <span class="value">Correctness, Memory, Concurrency, Complexity</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ================= ADAPTIVE TEST VIEW ================= -->
+                <section id="test-view" class="view-section">
+                    <div class="view-grid">
+                        <!-- Question Terminal -->
+                        <div class="glass-card glass panel-left">
+                            <div class="card-header flex-between">
+                                <div class="flex-align">
+                                    <span class="status-pill status-cyan">Active Session</span>
+                                    <span class="header-text ml-10" id="test-progress-text">Question 1 of 10</span>
+                                </div>
+                                <div class="question-difficulty">
+                                    Difficulty (b): <span id="current-q-difficulty" class="accent-text">0.00</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Test Active State -->
+                            <div id="test-active-container" class="card-body flex-column flex-grow">
+                                <div class="question-container">
+                                    <span class="question-category" id="current-q-category">DATA STRUCTURES</span>
+                                    <h3 class="question-title" id="current-q-title">What is the worst-case time complexity of inserting an element into a balanced binary search tree (like an AVL tree)?</h3>
+                                    
+                                    <div class="question-code-block" id="current-q-code-container" style="display:none;">
+                                        <pre><code class="language-js" id="current-q-code"></code></pre>
+                                    </div>
+                                </div>
+
+                                <div class="options-container" id="current-q-options">
+                                    <!-- Options generated dynamically -->
+                                </div>
+
+                                <div class="test-actions mt-auto">
+                                    <button class="btn btn-disabled width-100" id="submit-answer-btn" onclick="submitAnswer()" disabled>
+                                        Submit Answer & Update Theta
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Test Completed State -->
+                            <div id="test-completed-container" class="card-body flex-column flex-grow" style="display: none;">
+                                <div class="test-finished-screen text-center">
+                                    <div class="finish-icon"><i class="fa-solid fa-circle-check text-green animate-bounce"></i></div>
+                                    <h2>Adaptive Assessment Complete</h2>
+                                    <p class="mt-10">The IRT engine has successfully converged on your latent ability level.</p>
+                                    
+                                    <div class="final-score-box glass mt-20">
+                                        <div class="score-label">Final Ability Estimate (&theta;)</div>
+                                        <div class="score-value" id="final-theta-val">+1.42</div>
+                                        <div class="score-percentile" id="final-percentile-val">92nd Percentile</div>
+                                    </div>
+
+                                    <div class="weakness-summary mt-20">
+                                        <h3>Identified Weaknesses & Strengths</h3>
+                                        <div class="matrix-grid mt-10" id="test-matrix-summary">
+                                            <!-- Dynamically generated list -->
+                                        </div>
+                                    </div>
+
+                                    <button class="btn btn-primary mt-20 width-100" id="btn-reset-test" onclick="resetAdaptiveTest()">
+                                        Start a New Assessment
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Live IRT Diagnostics Panel -->
+                        <div class="glass-card glass panel-right flex-column">
+                            <div class="card-header">
+                                <h2>Real-time IRT Engine Estimation</h2>
+                            </div>
+                            <div class="card-body flex-column flex-grow">
+                                <div class="diagnostics-metric-row">
+                                    <div class="diag-metric">
+                                        <span class="label">Ability Level (&theta;)</span>
+                                        <span class="val cyan-text" id="live-theta">0.00</span>
+                                    </div>
+                                    <div class="diag-metric">
+                                        <span class="label">Standard Error (SE)</span>
+                                        <span class="val violet-text" id="live-se">1.00</span>
+                                    </div>
+                                    <div class="diag-metric">
+                                        <span class="label">Est. Skill Rank</span>
+                                        <span class="val amber-text" id="live-rank">Intermediate</span>
+                                    </div>
+                                </div>
+
+                                <div class="chart-container flex-grow mt-20">
+                                    <canvas id="liveThetaChart"></canvas>
+                                </div>
+                                <div class="chart-caption mt-10">
+                                    <p><i class="fa-solid fa-circle-info"></i> The line represents your estimated ability level (&theta;). The shaded area represents the 95% Confidence Interval (&plusmn; 1.96 &times; SE). Watch it narrow as the engine gets more certain.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ================= AI CODE ANALYZER VIEW ================= -->
+                <section id="analyzer-view" class="view-section">
+                    <div class="view-grid">
+                        <!-- Code workspace with Scanner vs Sandbox tabs -->
+                        <div class="glass-card glass panel-left flex-column">
+                            <div class="card-header flex-between">
+                                <div class="tab-selectors">
+                                    <button class="small-tab active" id="tab-btn-scanner" onclick="switchAnalyzerTab('scanner')">AI Bug Scanner</button>
+                                    <button class="small-tab" id="tab-btn-sandbox" onclick="switchAnalyzerTab('sandbox')">Interactive Sandbox</button>
+                                </div>
+                                
+                                <div class="snippet-selector-container" id="scanner-selector-wrapper">
+                                    <select class="glass-select" id="code-snippet-select" onchange="loadPresetSnippet()">
+                                        <option value="custom">-- Write Custom Code --</option>
+                                        <option value="memory_leak">Memory Leak (C++)</option>
+                                        <option value="race_condition">Race Condition (Go)</option>
+                                        <option value="sql_nplusone">N+1 SQL Queries (Python)</option>
+                                        <option value="off_by_one">Off-by-One Array Error (Java)</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="snippet-selector-container" id="sandbox-selector-wrapper" style="display: none;">
+                                    <select class="glass-select" id="sandbox-challenge-select" onchange="loadSandboxChallenge()">
+                                        <option value="reverse">Challenge 1: Reverse String (JS)</option>
+                                        <option value="two_sum">Challenge 2: Two Sum (JS)</option>
+                                        <option value="fibonacci">Challenge 3: Fibonacci (JS)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="card-body flex-column flex-grow padding-0">
+                                <!-- Sandbox Challenge Details Panel -->
+                                <div id="sandbox-desc-panel" class="sandbox-desc-panel" style="display: none; padding: 16px; border-bottom: 1px solid var(--border-color); background: rgba(0,0,0,0.1);">
+                                    <h4 id="sandbox-challenge-title" class="accent-text" style="font-size: 14px;">Challenge 1: Reverse String</h4>
+                                    <p id="sandbox-challenge-desc" style="font-size: 12px; color: var(--text-secondary); margin-top: 4px; line-height: 1.4;"></p>
+                                </div>
+
+                                <div class="editor-container flex-grow">
+                                    <div class="line-numbers" id="editor-line-numbers">
+                                        <!-- Line numbers generated via JS -->
+                                    </div>
+                                    <textarea class="code-editor" id="code-textarea" spellcheck="false" placeholder="// Paste your buggy code here and run the AI Analyzer..."></textarea>
+                                </div>
+
+                                <!-- Sandbox Console Terminal Runner -->
+                                <div id="sandbox-console-container" class="sandbox-console" style="display: none; max-height: 140px; border-top: 1px solid var(--border-color); background-color: #030307; flex-direction: column;">
+                                    <div class="console-header" style="font-size: 10px; padding: 6px 16px; border-bottom: 1px solid rgba(255,255,255,0.05); color: var(--text-secondary);">
+                                        <span>SANDBOX TEST RUNNER TERMINAL</span>
+                                    </div>
+                                    <div class="sandbox-console-output" id="sandbox-console-output" style="font-family: 'Fira Code', monospace; font-size: 11px; padding: 12px 16px; overflow-y: auto; color: #a0aec0; height: 100px; white-space: pre-wrap;">
+                                        [Terminal Idle] Select a challenge, write your JavaScript solution, and click 'Run Sandbox Tests' to run code assertions.
+                                    </div>
+                                </div>
+
+                                <div class="editor-footer">
+                                    <span class="editor-info" id="editor-language-info"><i class="fa-solid fa-code"></i> UTF-8 | Languages Supported: C++, Go, Python, Java, JS</span>
+                                    <button class="btn btn-primary" id="analyze-code-btn" onclick="runCodeAnalysis()">
+                                        <i class="fa-solid fa-wand-magic-sparkles"></i> Analyze Coding Mistakes
+                                    </button>
+                                    <button class="btn btn-primary" id="run-sandbox-btn" onclick="runSandboxTests()" style="display: none;">
+                                        <i class="fa-solid fa-play"></i> Run Sandbox Tests
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Panel -->
+                        <div class="glass-card glass panel-right flex-column">
+                            <div class="card-header">
+                                <h2>Diagnostic Feedback</h2>
+                            </div>
+                            
+                            <!-- Analysis Empty State -->
+                            <div id="analyzer-empty-state" class="card-body flex-center flex-column flex-grow">
+                                <div class="empty-state-icon"><i class="fa-solid fa-microscope text-faded animate-pulse"></i></div>
+                                <h3>Ready for Input Scan</h3>
+                                <p class="text-center mt-10">Select a preset buggy snippet from the dropdown or paste your own script, then click "Analyze Coding Mistakes" to check logic errors.</p>
+                            </div>
+
+                            <!-- Analysis Progress State -->
+                            <div id="analyzer-loading-state" class="card-body flex-center flex-column flex-grow" style="display: none;">
+                                <div class="loader"></div>
+                                <h3 class="mt-20">Parsing Abstract Syntax Tree...</h3>
+                                <p class="text-center mt-10">Running rule-based classifier and generating LLM-based feedback annotations.</p>
+                            </div>
+
+                            <!-- Analysis Results State -->
+                            <div id="analyzer-results-state" class="card-body flex-column flex-grow" style="display: none;">
+                                <div class="weakness-scores-row">
+                                    <div class="weakness-progress-box">
+                                        <span class="label">Correctness Score</span>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-fill fill-red" id="bar-correctness" style="width: 30%;"></div>
+                                        </div>
+                                        <span class="score-text" id="val-correctness">30%</span>
+                                    </div>
+                                    <div class="weakness-progress-box">
+                                        <span class="label">Memory Management</span>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-fill fill-purple" id="bar-memory" style="width: 85%;"></div>
+                                        </div>
+                                        <span class="score-text" id="val-memory">85%</span>
+                                    </div>
+                                    <div class="weakness-progress-box">
+                                        <span class="label">Concurrency Safety</span>
+                                        <div class="progress-bar-container">
+                                            <div class="progress-fill fill-blue" id="bar-concurrency" style="width: 100%;"></div>
+                                        </div>
+                                        <span class="score-text" id="val-concurrency">100%</span>
+                                    </div>
+                                </div>
+
+                                <div class="annotations-section mt-20">
+                                    <h3>Mistake Details & Annotations</h3>
+                                    <div class="annotations-list mt-10" id="annotations-container">
+                                        <!-- Dynamically generated error blocks -->
+                                    </div>
+                                </div>
+
+                                <div class="roadmap-section mt-20">
+                                    <h3>Targeted Coding Learning Path</h3>
+                                    <div class="learning-path-box mt-10">
+                                        <div class="path-title"><i class="fa-solid fa-road-barrier text-orange"></i> Recommendation:</div>
+                                        <p id="learning-path-text"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- ================= SIMULATION LAB VIEW ================= -->
+                <section id="simulator-view" class="view-section">
+                    <div class="view-grid">
+                        <!-- Simulation Controls -->
+                        <div class="glass-card glass panel-left flex-column">
+                            <div class="card-header">
+                                <h2>Simulation Lab Control</h2>
+                            </div>
+                            <div class="card-body flex-column flex-grow">
+                                <p class="text-secondary">Simulate a cohort of users to train/validate the IRT model. Each user has a true latent ability &theta;<sub>true</sub> &sim; N(0,1) and responds to a subset of adaptive questions. This tests how fast the engine converges to the true ability.</p>
+                                
+                                <div class="config-row mt-20">
+                                    <div class="config-group">
+                                        <label for="sim-profile-count">Simulated Profiles Count</label>
+                                        <div class="slider-wrapper">
+                                            <input type="range" id="sim-profile-count" min="10" max="150" value="100" class="glass-slider" oninput="updateSliderVal('sim-profile-count', 'val-sim-profiles')">
+                                            <span class="slider-value" id="val-sim-profiles">100</span>
+                                        </div>
+                                    </div>
+                                    <div class="config-group mt-15">
+                                        <label for="sim-question-count">Test Length (Questions)</label>
+                                        <div class="slider-wrapper">
+                                            <input type="range" id="sim-question-count" min="5" max="15" value="10" class="glass-slider" oninput="updateSliderVal('sim-question-count', 'val-sim-questions')">
+                                            <span class="slider-value" id="val-sim-questions">10</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="simulation-actions mt-20">
+                                    <button class="btn btn-primary width-100" id="run-sim-btn" onclick="runProfileSimulation()">
+                                        <i class="fa-solid fa-circle-play"></i> Run Simulation
+                                    </button>
+                                </div>
+
+                                <div class="console-box mt-20 flex-grow flex-column">
+                                    <div class="console-header">
+                                        <span>SIMULATOR LIVE CONSOLE</span>
+                                        <button class="btn-clear-console" onclick="clearSimConsole()">Clear</button>
+                                    </div>
+                                    <div class="console-output flex-grow" id="sim-console-output">
+                                        [Console Ready] Configure parameters and hit "Run Simulation" to generate simulated users and trace Bayesian updates.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Simulation Results Visualizations -->
+                        <div class="glass-card glass panel-right flex-column">
+                            <div class="card-header flex-between">
+                                <h2>Validation & Calibration Metrics</h2>
+                                <div class="tab-selectors">
+                                    <button class="small-tab active" id="tab-btn-scatter" onclick="switchSimTab('scatter')">Accuracy (True vs Est)</button>
+                                    <button class="small-tab" id="tab-btn-rmse" onclick="switchSimTab('rmse')">RMSE Convergence</button>
+                                    <button class="small-tab" id="tab-btn-icc" onclick="switchSimTab('icc')">ICC Curve Explorer</button>
+                                </div>
+                            </div>
+                            <div class="card-body flex-column flex-grow relative-container">
+                                <!-- Tab 1: Scatter plot -->
+                                <div id="sim-tab-scatter" class="sim-tab-view active-tab">
+                                    <div class="chart-container">
+                                        <canvas id="simScatterChart"></canvas>
+                                    </div>
+                                    <div class="chart-caption mt-10">
+                                        <p><i class="fa-solid fa-chart-line"></i> A strong correlation along the diagonal line shows high accuracy in ability estimation. Standard MLE/EAP methods converge to true latent ability.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Tab 2: RMSE convergence -->
+                                <div id="sim-tab-rmse" class="sim-tab-view">
+                                    <div class="chart-container">
+                                        <canvas id="simRMSEChart"></canvas>
+                                    </div>
+                                    <div class="chart-caption mt-10">
+                                        <p><i class="fa-solid fa-arrows-down-to-line"></i> Error Convergence: Watch the average Root Mean Square Error (RMSE) drop with each question administered. High-discrimination items decrease error rapidly.</p>
+                                    </div>
+                                </div>
+
+                                <!-- Tab 3: Item Characteristic Curves -->
+                                <div id="sim-tab-icc" class="sim-tab-view">
+                                    <div class="icc-selector-row mb-10">
+                                        <label for="icc-item-select">Select Test Item:</label>
+                                        <select class="glass-select ml-10" id="icc-item-select" onchange="renderICCChart()">
+                                            <!-- Dynamic items loaded -->
+                                        </select>
+                                    </div>
+                                    <div class="chart-container">
+                                        <canvas id="simICCChart"></canvas>
+                                    </div>
+                                    <div class="chart-caption mt-10">
+                                        <p><i class="fa-solid fa-signature"></i> Item Characteristic Curve (ICC): Plotted using the 3PL IRT model P(&theta;) = c + (1-c) / (1 + e<sup>-a(&theta; - b)</sup>). It shows the probability of a correct response as a function of coder ability (&theta;).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Floating Chat Button -->
+    <button class="floating-chat-btn" id="open-chat-btn" onclick="toggleChatDrawer(true)">
+        <i class="fa-solid fa-comment-code"></i>
+        <span class="chat-badge animate-pulse" id="chat-badge-bubble">1</span>
+    </button>
+
+    <!-- AI Mentor Chat Drawer -->
+    <div class="chat-drawer-overlay" id="chat-drawer-overlay" onclick="toggleChatDrawer(false)"></div>
+    <aside class="chat-drawer" id="chat-drawer">
+        <div class="chat-header">
+            <div class="chat-header-logo">
+                <i class="fa-solid fa-user-astronaut text-accent"></i>
+                <div class="chat-header-text">
+                    <h4>AI Coding Mentor</h4>
+                    <span class="online-status"><span class="status-indicator online"></span> Online | EAP Active</span>
+                </div>
+            </div>
+            <button class="chat-close-btn" onclick="toggleChatDrawer(false)"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="chat-messages" id="chat-messages-container">
+            <div class="chat-msg system">
+                <p>Welcome! I am your AI Coding Mentor. Ask me questions about memory leaks, race conditions, dynamic complexity, or how our Item Response Theory (IRT) model evaluates your ability parameter (&theta;).</p>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input-field" placeholder="Ask a question..." onkeydown="handleChatKeyDown(event)">
+            <button class="chat-send-btn" onclick="sendChatMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </aside>
+
+    <!-- Main JavaScript App -->
+    <script src="app.js"></script>
+</body>
+</html>
